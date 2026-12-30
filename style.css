@@ -1,0 +1,491 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap');
+
+
+/* =================================
+   GLOBAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+}
+
+.page {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+    animation: pageIn .9s ease;
+}
+
+@keyframes pageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =================================
+   PAGE 1: WELCOME
+================================= */
+
+#welcome {
+    background: #a82e3e;
+    color: #fff4f3;
+}
+
+.welcome-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(65px, 14vw, 110px);
+    font-weight: 700;
+    letter-spacing: -5px;
+}
+
+.welcome-content p {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.welcome-content span {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.play-btn {
+    width: 75px;
+    height: 75px;
+    border: 2px solid #ffe6e5;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.play-btn:hover {
+    background: #ffe6e5;
+    color: #a82e3e;
+    transform: scale(1.1);
+}
+
+
+/* =================================
+   PAGE 2: MAILBOX
+================================= */
+
+#mailPage {
+    background: #a82e3e;
+    transition: background 1.8s ease;
+}
+
+#mailPage.sky-mode {
+    background: linear-gradient(
+        160deg,
+        #e6f1f4,
+        #cbdfe9,
+        #f4eeee
+    );
+}
+
+.mailbox-container {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.mailbox {
+    width: min(340px, 85vw);
+    height: 230px;
+    position: relative;
+    perspective: 1000px;
+    margin-top: 80px;
+}
+
+.mailbox-back {
+    position: absolute;
+    inset: 0;
+    background: #f6c6c6;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #55151e30;
+}
+
+
+/* Envelope */
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: #edaaaa;
+    border-radius: 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    top: 0;
+    left: 0;
+
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 120px solid #df858b;
+
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 5;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e79a9f;
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 4;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 6;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 35px;
+    color: #a74a58;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+
+/* Letter */
+
+.letter-preview {
+    position: absolute;
+    width: 94%;
+    height: 0;
+    bottom: 0;
+    left: 3%;
+    background: #fffdf9;
+    border-radius: 5px;
+    overflow: hidden;
+    z-index: 2;
+
+    transition:
+        height 1.5s ease,
+        bottom 1.5s ease;
+}
+
+.letter-preview.show {
+    height: 420px;
+    max-height: 65vh;
+    bottom: 30px;
+    overflow-y: auto;
+}
+
+.letter-content {
+    padding: 30px 23px;
+    color: #484848;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mailHint {
+    color: #ffe9e7;
+    margin-top: 25px;
+    font-size: 13px;
+    text-align: center;
+    transition: opacity .5s;
+}
+
+#mailPage.sky-mode #mailHint {
+    color: #587482;
+}
+
+.next-btn {
+    margin-top: 22px;
+    border: none;
+    padding: 13px 35px;
+    border-radius: 30px;
+    background: #a82e3e;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #0002;
+}
+
+
+/* =================================
+   PAGE 3: PROPOSAL SCENE
+================================= */
+
+
+#flowerPage {
+    background: linear-gradient(160deg, #fff, #f3f3f3);
+}
+
+.proposal-scene {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.proposal-art {
+    width: min(95vw, 500px);
+    max-height: 90vh;
+    overflow: visible;
+}
+
+.sketch {
+    fill: none;
+    stroke: #222;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Stickman kneeling */
+
+#stickman {
+    transform-origin: 200px 255px;
+    transition: transform 2.2s cubic-bezier(.2,.7,.3,1);
+}
+
+#standingLegs {
+    opacity: 1;
+    transition: opacity 1s;
+}
+
+#kneelingLegs {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#stickman.kneel {
+    transform: translateY(10px) scale(.98);
+}
+
+#stickman.kneel #standingLegs {
+    opacity: 0;
+}
+
+#stickman.kneel #kneelingLegs {
+    opacity: 1;
+}
+
+/* Arms reach towards viewer */
+
+#arms {
+    transform-origin: 200px 160px;
+    transition: transform 1.5s ease;
+}
+
+#stickman.offer #arms {
+    transform: translateY(22px) scale(1.15, 1.1);
+}
+
+/* Bouquet */
+
+.bouquet-art {
+    opacity: 0;
+    transform: translateY(35px) scale(.5);
+    transform-origin: 200px 260px;
+    transition: 1.8s cubic-bezier(.2,.8,.3,1);
+}
+
+.bouquet-art.show {
+    opacity: 1;
+    transform: translateY(0) scale(1.2);
+}
+
+/* Flower bloom */
+
+.bloom-flowers {
+    opacity: 0;
+    transform: scale(.1);
+    transform-origin: 200px 225px;
+    transition: 1s cubic-bezier(.2,1.5,.4,1);
+}
+
+.bouquet-art.bloom .bloom-flowers {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Speech bubble */
+
+.speech-bubble {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    padding: 12px 25px;
+    background: white;
+    border: 1px solid #333;
+    border-radius: 20px;
+    opacity: 0;
+    transition: .8s;
+    z-index: 5;
+}
+
+.speech-bubble.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Final message */
+
+.final-message {
+    position: absolute;
+    z-index: 10;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    padding: 30px 15px;
+    background: #ffffffed;
+    border: 1px solid #eadde0;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px #0002;
+    opacity: 0;
+    transform: scale(.5);
+    pointer-events: none;
+}
+
+.final-message.show {
+    animation: finalReveal 1.2s cubic-bezier(.2,1.5,.4,1) forwards;
+}
+
+.final-message h1 {
+    color: #b44e69;
+    font-size: clamp(25px, 7vw, 37px);
+}
+
+.final-message h2 {
+    color: #765b68;
+    margin-top: 10px;
+    font-size: 27px;
+}
+
+.final-message p {
+    color: #d76d8d;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+@keyframes finalReveal {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media(max-width: 600px) {
+
+    .mailbox {
+        width: 290px;
+        height: 200px;
+    }
+
+    .envelope-flap {
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-top-width: 105px;
+    }
+
+    .letter-preview.show {
+        height: 390px;
+    }
+
+    .proposal-art {
+        width: 115vw;
+        max-width: none;
+        transform: translateX(-3%);
+    }
+
+    .speech-bubble {
+        top: 15%;
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
